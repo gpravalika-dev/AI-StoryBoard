@@ -1,0 +1,252 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Anton&family=Libre+Baskerville:italic,wght@400;700&display=swap');
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+:root {
+  --primary-600: #4f46e5; /* indigo-600 */
+  --primary-700: #4338ca; /* indigo-700 */
+  --primary-50: #eef2ff; /* indigo-50 */
+  --primary-100: #e0e7ff; /* indigo-100 */
+  --primary-200: #c7d2fe; /* indigo-200 */
+  --primary-900: #312e81; /* indigo-900 */
+}
+
+[data-theme-color="orange"] {
+  --primary-600: #ea580c; /* orange-600 */
+  --primary-700: #c2410c; /* orange-700 */
+  --primary-50: #fff7ed; /* orange-50 */
+  --primary-100: #ffedd5; /* orange-100 */
+  --primary-200: #fed7aa; /* orange-200 */
+  --primary-900: #7c2d12; /* orange-900 */
+}
+
+[data-theme-color="pink"] {
+  --primary-600: #db2777; /* pink-600 */
+  --primary-700: #be185d; /* pink-700 */
+  --primary-50: #fdf2f8; /* pink-50 */
+  --primary-100: #fce7f3; /* pink-100 */
+  --primary-200: #fbcfe8; /* pink-200 */
+  --primary-900: #831843; /* pink-900 */
+}
+
+[data-theme-color="black"] {
+  --primary-600: #1f2937; /* gray-800 */
+  --primary-700: #111827; /* gray-900 */
+  --primary-50: #f9fafb; /* gray-50 */
+  --primary-100: #f3f4f6; /* gray-100 */
+  --primary-200: #e5e7eb; /* gray-200 */
+  --primary-900: #030712; /* gray-950 */
+}
+
+[data-theme-color="purple"] {
+  --primary-600: #9333ea; /* purple-600 */
+  --primary-700: #7e22ce; /* purple-700 */
+  --primary-50: #faf5ff; /* purple-50 */
+  --primary-100: #f3e8ff; /* purple-100 */
+  --primary-200: #e9d5ff; /* purple-200 */
+  --primary-900: #581c87; /* purple-900 */
+}
+
+@theme {
+  --dark-mode: selector;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-cine: "Anton", sans-serif;
+  --font-serif: "Libre Baskerville", serif;
+  --color-indigo-600: var(--primary-600);
+  --color-indigo-700: var(--primary-700);
+  --color-indigo-50: var(--primary-50);
+  --color-indigo-100: var(--primary-100);
+  --color-indigo-200: var(--primary-200);
+  --color-indigo-900: var(--primary-900);
+}
+
+@variant dark (&:where(.dark, .dark *));
+
+body {
+  @apply bg-gray-50 text-gray-900 antialiased transition-colors duration-500;
+  position: relative;
+  min-height: 100vh;
+}
+
+.dark body {
+  @apply bg-[#050505] text-gray-100;
+  background-image: 
+    radial-gradient(circle at 20% 20%, rgba(79, 70, 229, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(79, 70, 229, 0.05) 0%, transparent 40%);
+}
+
+/* Spotlight Effect */
+.spotlight {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at center, rgba(255,255,255,0.1) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.dark .spotlight::before {
+  background: radial-gradient(circle at center, rgba(255,255,255,0.03) 0%, transparent 70%);
+}
+
+/* Film Grain Effect */
+.film-grain::after {
+  content: "";
+  position: fixed;
+  top: -100%;
+  left: -100%;
+  width: 300%;
+  height: 300%;
+  background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+  opacity: 0.05;
+  pointer-events: none;
+  z-index: 9999;
+  animation: grain 8s steps(10) infinite;
+}
+
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-5%, -10%); }
+  20% { transform: translate(-15%, 5%); }
+  30% { transform: translate(7%, -25%); }
+  40% { transform: translate(-5%, 25%); }
+  50% { transform: translate(-15%, 10%); }
+  60% { transform: translate(15%, 0%); }
+  70% { transform: translate(0%, 15%); }
+  80% { transform: translate(3%, 35%); }
+  90% { transform: translate(-10%, 10%); }
+}
+
+/* Film Strip Border */
+.film-strip {
+  position: relative;
+  padding: 40px 0;
+}
+
+.film-strip::before, .film-strip::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 24px;
+  background-image: radial-gradient(circle, #000 40%, transparent 41%);
+  background-size: 32px 24px;
+  background-repeat: repeat-x;
+  opacity: 0.15;
+}
+
+.film-strip::before { top: 0; }
+.film-strip::after { bottom: 0; }
+
+.dark .film-strip::before, .dark .film-strip::after {
+  background-image: radial-gradient(circle, #fff 40%, transparent 41%);
+  opacity: 0.1;
+}
+
+/* Cinematic Card */
+.cine-card {
+  @apply bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300;
+  position: relative;
+  overflow: hidden;
+}
+
+.cine-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--primary-600);
+  opacity: 0.8;
+}
+
+/* Glass Morphism */
+.glass {
+  @apply bg-white/70 dark:bg-black/40 backdrop-blur-md border border-white/20 dark:border-white/10;
+}
+
+h1, h2, h3, h4 {
+  @apply font-display tracking-tight text-gray-900;
+}
+
+/* Vignette Effect */
+.vignette {
+  position: relative;
+}
+
+.vignette::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  box-shadow: inset 0 0 150px rgba(0,0,0,0.5);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.dark .vignette::after {
+  box-shadow: inset 0 0 200px rgba(0,0,0,0.8);
+}
+
+/* Scanlines Effect */
+.scanlines {
+  position: relative;
+  overflow: hidden;
+}
+
+.scanlines::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%,
+    rgba(0, 0, 0, 0.1) 50%
+  ),
+  linear-gradient(
+    90deg,
+    rgba(255, 0, 0, 0.03),
+    rgba(0, 255, 0, 0.01),
+    rgba(0, 0, 255, 0.03)
+  );
+  background-size: 100% 4px, 3px 100%;
+  pointer-events: none;
+  z-index: 20;
+  opacity: 0.3;
+}
+
+/* Neon Glow */
+.neon-glow {
+  text-shadow: 0 0 10px var(--primary-600), 0 0 20px var(--primary-600);
+}
+
+.neon-border {
+  box-shadow: 0 0 15px var(--primary-600);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 rounded-full hover:bg-gray-400;
+}

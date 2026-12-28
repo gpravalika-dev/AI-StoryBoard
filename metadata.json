@@ -1,0 +1,7 @@
+{
+  "name": "CinePilot",
+  "description": "A comprehensive AI-powered platform for short filmmakers to generate stories, trailers, and get creative feedback.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
